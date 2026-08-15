@@ -1,0 +1,298 @@
+/* ==========================================================================
+   Claymorphism Design System & Master Palette Configuration
+   Palette Ratio:
+   - 60% Sand (#F3EFE6) -> Primary Page Canvas & Surfaces
+   - 25% Warm Beige (#E7DEC8) -> Clay Card Containers & Input Modules
+   - 10% Forest Green (#1E3A2B) -> Deep Contrast Typography & Primary Actions
+   - 5% Burnt Orange (#D96B27) -> Vibrant Highlights, Badges & Focus Ring Accents
+   Typography:
+   - Main: 'Georama', sans-serif
+   - Highlights: 'Bitcount Prop Single', 'VT323', 'Space Mono', monospace
+   ========================================================================== */
+
+:root {
+  /* Color Tokens */
+  --sand-base: #F3EBDD;
+  --sand-light: #F9F5EE;
+  --sand-dark: #E8DCC8;
+  
+  --warm-beige-base: #E2D0B5;
+  --warm-beige-light: #ECE0CD;
+  --warm-beige-dark: #D4C0A2;
+  --warm-beige-shadow: #C4AF8E;
+
+  --forest-green-base: #355C45;
+  --forest-green-light: #447458;
+  --forest-green-hover: #264332;
+  --forest-green-glow: rgba(53, 92, 69, 0.2);
+
+  --burnt-orange-base: #C9784B;
+  --burnt-orange-light: #D98C60;
+  --burnt-orange-dark: #A95D33;
+  --burnt-orange-glow: rgba(201, 120, 75, 0.25);
+
+  --status-pending: #E09F3E;
+  --status-approved: #2E7D32;
+  --status-rejected: #C62828;
+
+  /* Typography */
+  --font-main: 'Georama', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-highlight: 'Bitcount Prop Single', 'VT323', 'Space Mono', monospace;
+
+  /* Clay Shadows */
+  --clay-card-shadow: 
+    12px 12px 24px #C4AF8E, 
+    -12px -12px 24px #FFFFFF,
+    inset 2px 2px 4px rgba(255, 255, 255, 0.6),
+    inset -2px -2px 4px rgba(196, 175, 142, 0.4);
+
+  --clay-button-shadow: 
+    6px 6px 14px #C4AF8E, 
+    -6px -6px 14px #FFFFFF,
+    inset 2px 2px 3px rgba(255, 255, 255, 0.7),
+    inset -2px -2px 3px rgba(0, 0, 0, 0.15);
+
+  --clay-button-pressed: 
+    inset 4px 4px 8px rgba(0, 0, 0, 0.25),
+    inset -4px -4px 8px rgba(255, 255, 255, 0.6);
+
+  --clay-input-shadow: 
+    inset 4px 4px 8px #C4AF8E, 
+    inset -4px -4px 8px #FFFFFF;
+
+  --clay-orange-shadow: 
+    6px 6px 16px rgba(201, 120, 75, 0.35),
+    -6px -6px 14px #FFFFFF,
+    inset 2px 2px 4px rgba(255, 255, 255, 0.5),
+    inset -2px -2px 4px rgba(0, 0, 0, 0.2);
+
+  --clay-forest-shadow: 
+    6px 6px 16px rgba(53, 92, 69, 0.35),
+    -6px -6px 14px #FFFFFF,
+    inset 2px 2px 4px rgba(255, 255, 255, 0.4),
+    inset -2px -2px 4px rgba(0, 0, 0, 0.3);
+
+  /* Radius */
+  --radius-sm: 0.75rem;
+  --radius-md: 1.25rem;
+  --radius-lg: 2rem;
+  --radius-full: 9999px;
+
+  /* Transitions */
+  --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Global Reset & Base Styles */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--sand-base);
+  color: var(--forest-green-base);
+  line-height: 1.6;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-main);
+  font-weight: 700;
+  color: var(--forest-green-base);
+  letter-spacing: -0.02em;
+}
+
+.highlight-text {
+  font-family: var(--font-highlight);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Clay Elements Utility Classes */
+.clay-card {
+  background: var(--warm-beige-base);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--clay-card-shadow);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+}
+
+.clay-card-subtle {
+  background: var(--sand-light);
+  border-radius: var(--radius-md);
+  box-shadow: 
+    6px 6px 12px var(--warm-beige-shadow),
+    -6px -6px 12px #FFFFFF,
+    inset 1px 1px 2px rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+}
+
+.clay-input {
+  width: 100%;
+  background: var(--warm-beige-light);
+  border: 2px solid transparent;
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1.25rem;
+  font-family: var(--font-main);
+  font-size: 1rem;
+  color: var(--forest-green-base);
+  box-shadow: var(--clay-input-shadow);
+  outline: none;
+  transition: all var(--transition-fast);
+}
+
+.clay-input:focus {
+  border-color: var(--burnt-orange-base);
+  box-shadow: 
+    var(--clay-input-shadow),
+    0 0 0 4px var(--burnt-orange-glow);
+}
+
+.clay-button-primary {
+  background: var(--forest-green-base);
+  color: #FFFFFF;
+  font-family: var(--font-main);
+  font-weight: 600;
+  border: none;
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1.75rem;
+  box-shadow: var(--clay-forest-shadow);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: all var(--transition-fast);
+}
+
+.clay-button-primary:hover {
+  background: var(--forest-green-light);
+  transform: translateY(-2px);
+}
+
+.clay-button-primary:active {
+  transform: translateY(1px);
+  box-shadow: var(--clay-button-pressed);
+}
+
+.clay-button-accent {
+  background: var(--burnt-orange-base);
+  color: #FFFFFF;
+  font-family: var(--font-main);
+  font-weight: 700;
+  border: none;
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1.75rem;
+  box-shadow: var(--clay-orange-shadow);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: all var(--transition-fast);
+}
+
+.clay-button-accent:hover {
+  background: var(--burnt-orange-light);
+  transform: translateY(-2px);
+}
+
+.clay-button-accent:active {
+  transform: translateY(1px);
+  box-shadow: var(--clay-button-pressed);
+}
+
+.clay-button-secondary {
+  background: var(--warm-beige-base);
+  color: var(--forest-green-base);
+  font-family: var(--font-main);
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1.75rem;
+  box-shadow: var(--clay-button-shadow);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: all var(--transition-fast);
+}
+
+.clay-button-secondary:hover {
+  background: var(--warm-beige-light);
+  transform: translateY(-2px);
+}
+
+.clay-button-secondary:active {
+  transform: translateY(1px);
+  box-shadow: var(--clay-button-pressed);
+}
+
+/* Clay Badges with Bitcount Prop Single font */
+.clay-badge {
+  font-family: var(--font-highlight);
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-full);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  box-shadow: 
+    3px 3px 6px var(--warm-beige-shadow),
+    -3px -3px 6px #FFFFFF,
+    inset 1px 1px 2px rgba(255, 255, 255, 0.6);
+  letter-spacing: 0.05em;
+}
+
+.clay-badge-orange {
+  background: var(--burnt-orange-base);
+  color: #FFFFFF;
+}
+
+.clay-badge-forest {
+  background: var(--forest-green-base);
+  color: #FFFFFF;
+}
+
+.clay-badge-sand {
+  background: var(--sand-base);
+  color: var(--forest-green-base);
+}
+
+.clay-badge-pending {
+  background: var(--status-pending);
+  color: #FFFFFF;
+}
+
+.clay-badge-approved {
+  background: var(--status-approved);
+  color: #FFFFFF;
+}
+
+.clay-badge-rejected {
+  background: var(--status-rejected);
+  color: #FFFFFF;
+}
+
+/* Scrollbar Customization */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--sand-base);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--warm-beige-dark);
+  border-radius: var(--radius-full);
+  border: 2px solid var(--sand-base);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--burnt-orange-base);
+}
